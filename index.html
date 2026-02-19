@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jean-Paul Graham</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1d1d1f;
+      --text-dim: #86868b;
+      --accent: #0071e3;
+      --border: #d2d2d7;
+      --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --text: #f5f5f7;
+        --text-dim: #86868b;
+        --accent: #2997ff;
+        --border: #424245;
+      }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 21px; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      font-weight: 400;
+      letter-spacing: -0.016em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      gap: 32px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      nav { background: rgba(0,0,0,0.8); }
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.57rem;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover { opacity: 1; }
+
+    .hero {
+      padding: 180px 24px 120px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 100px 24px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section.full {
+      max-width: 100%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.02) 100%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .section.full { background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.02) 100%); }
+    }
+
+    .section.full .inner { max-width: 980px; margin: 0 auto; }
+
+    .label {
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 32px;
+      font-weight: 500;
+    }
+
+    .exp { margin-bottom: 64px; }
+    .exp:last-child { margin-bottom: 0; }
+
+    .exp h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .exp-meta {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+
+    .exp ul { list-style: none; }
+
+    .exp li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .exp li:last-child { border-bottom: none; }
+
+    .skills-row {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .skill { text-align: center; min-width: 120px; }
+
+    .skill h4 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .skill p {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .skill .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 0.5rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-row:last-child { border-bottom: none; }
+
+    .edu-row h4 { font-size: 1rem; font-weight: 500; }
+    .edu-row .org { font-size: 0.85rem; color: var(--text-dim); }
+    .edu-row .right { text-align: right; }
+    .edu-row .date { font-size: 0.85rem; color: var(--text-dim); }
+    .edu-row .grade { font-size: 0.8rem; color: var(--accent); }
+
+    .interests {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .interests span { font-size: 0.85rem; color: var(--text-dim); }
+
+    .contact-section {
+      padding: 120px 24px;
+      text-align: center;
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .contact-section h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.9rem;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .contact-links a:hover { opacity: 1; }
+
+    footer {
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      background: var(--text);
+    }
+
+    footer a { color: var(--bg); opacity: 0.7; text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.5rem; }
+      .skills-row { gap: 24px; }
+      .edu-row { flex-direction: column; gap: 8px; }
+      .edu-row .right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Jean-Paul Graham</h1>
+    <p>Finance Data Analyst specialising in transforming manual processes into efficient, auditable systems. Currently expanding into Microsoft Fabric and cloud-based data platforms.</p>
+  </section>
+
+  <section class="section" id="experience">
+    <p class="label">Experience</p>
+    <article class="exp">
+      <h3>Finance Data Analyst</h3>
+      <p class="exp-meta">Moneycorp · 2023 — Present</p>
+      <p style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 20px; font-style: italic;">Joined as an apprentice; progressed to become a key link between Finance, Regulatory, and Technology teams.</p>
+      <ul>
+        <li>Led server migration of regulatory workflows: months of testing, coordinated deployment, reduced downtime through proactive support.</li>
+        <li>Built automated Bank Balances procedure aggregating all company accounts (Safeguarding, Trading, etc.) — reduced a full-day manual process to 5 minutes.</li>
+        <li>Re-engineered Profit Sweep process: eliminated months of Excel work, now completes in an afternoon.</li>
+        <li>Became primary support for daily Safeguarding and CASS compliance code — debugging, improving, and freeing senior staff for strategic work.</li>
+        <li>Delivered a complete Safeguarding solution for a separate business unit, replicating and adapting the core system to new requirements.</li>
+        <li>Currently upskilling in Microsoft Fabric for next-generation data platform initiatives.</li>
+      </ul>
+    </article>
+    <article class="exp">
+      <h3>Data & Tournament Analyst</h3>
+      <p class="exp-meta">Reflex Championships · 2019 — 2021 · Volunteer</p>
+      <ul>
+        <li>Built live data overlays for esports broadcasts using observer and commentator inputs.</li>
+        <li>Constructed Excel-based data sources; connected via APIs for player statistics access.</li>
+        <li>Created recording forms for analysts and commentators during live matches.</li>
+      </ul>
+    </article>
+    <article class="exp">
+      <h3>IT Technician</h3>
+      <p class="exp-meta">St Anne's Kew · 2018 · Volunteer</p>
+      <ul>
+        <li>Resolved PC issues; integrated macOS and Windows systems for dual-screen presenting.</li>
+        <li>Wrote troubleshooting documentation for future staff.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section" id="projects">
+    <p class="label">Projects</p>
+    <article class="exp">
+      <h3>Stellaris Megastructure Calculator</h3>
+      <p class="exp-meta"><a href="https://lollynixt.github.io/stellaris-calculator/" style="color: var(--accent); text-decoration: none;">Live Demo</a> · <a href="https://github.com/Lollynixt/stellaris-calculator" style="color: var(--accent); text-decoration: none;">GitHub</a></p>
+      <ul>
+        <li>Web-based calculator for planning in-game megastructure construction with tier-by-tier cost breakdowns and build time analysis.</li>
+        <li>Features income progression charts (Chart.js), cumulative/simultaneous build modes, and contextual inputs for 12 different structures.</li>
+        <li>Built with HTML/CSS/JavaScript — runs entirely in-browser with no backend required.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section full" id="skills">
+    <div class="inner">
+      <p class="label" style="text-align: center;">Skills</p>
+      <div class="skills-row">
+        <div class="skill"><h4>Fabric</h4><p>Cloud Platforms</p><span class="badge">Learning</span></div>
+        <div class="skill"><h4>LLM Integration</h4><p>Local AI Infrastructure</p><span class="badge">Learning</span></div>
+      </div>
+      <div class="skills-row" style="margin-top: 32px;">
+        <div class="skill"><h4>SQL</h4><p>Reporting & Integration</p></div>
+        <div class="skill"><h4>Python</h4><p>Pandas, Spark & Automation</p></div>
+        <div class="skill"><h4>Excel</h4><p>Advanced Analysis</p></div>
+        <div class="skill"><h4>Tableau</h4><p>Dashboards</p></div>
+        <div class="skill"><h4>Alteryx</h4><p>Workflow Design</p></div>
+      </div>
+      <div class="skills-row" style="margin-top: 32px;">
+        <div class="skill"><h4>PowerShell</h4><p>Scripting & Automation</p></div>
+        <div class="skill"><h4>Docker</h4><p>Containerisation</p></div>
+        <div class="skill"><h4>System Administration</h4><p>Windows & Linux</p></div>
+        <div class="skill"><h4>Jira</h4><p>Project Management</p></div>
+        <div class="skill"><h4>Confluence</h4><p>Documentation</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <p class="label">Education</p>
+    <div class="edu-row">
+      <div><h4>Business & Data Analysis</h4><p class="org">Multiverse Apprenticeship</p></div>
+      <div class="right"><p class="date">2023 — 2024</p><p class="grade">Distinction / Distinction</p></div>
+    </div>
+    <div class="edu-row">
+      <div><h4>Software Engineering</h4><p class="org">Roehampton University</p></div>
+      <div class="right"><p class="date">2022 — 2023</p><p class="grade">→ Industry</p></div>
+    </div>
+    <div class="edu-row">
+      <div><h4>BTEC Computing and IT</h4><p class="org">Richmond Upon Thames College</p></div>
+      <div class="right"><p class="date">2020 — 2022</p><p class="grade">DMM</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="label" style="text-align: center;">Interests</p>
+    <div class="interests">
+      <span>Home Server Administration</span>
+      <span>Self-Hosted Infrastructure</span>
+      <span>3D Printing (Bambu Lab)</span>
+      <span>Lego Design</span>
+      <span>Mechanical Keyboards</span>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <h2>Get in touch.</h2>
+    <p style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 24px;">London, UK</p>
+    <div class="contact-links">
+      <a href="mailto:jeanpaulgraham@protonmail.com">Email</a>
+      <a href="tel:07518749197">07518 749197</a>
+      <a href="https://www.linkedin.com/in/jean-paul-graham-a584a4213/">LinkedIn</a>
+      <a href="https://github.com/Lollynixt">GitHub</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>References: <a href="mailto:Thibaut.senechal@moneycorp.com">Thibaut Senechal</a>, Financial Solutions Architect · <a href="mailto:eoin.murnane@moneycorp.com">Eoin Murnane</a>, Head of Finance Transformation · <a href="mailto:damon.flaxbeard@moneycorp.com">Damon Flaxbeard</a>, Head of Regulatory Reporting</p>
+  </footer>
+</body>
+</html>
